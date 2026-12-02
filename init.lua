@@ -115,6 +115,12 @@ vim.keymap.set("n", "<leader>gf", "<cmd>Telescope git_files<cr>", { desc = "Find
 vim.keymap.set("n", "<leader>fd", "<cmd>Telescope find_files hidden=true<cr>", { desc = "Find files" })
 vim.keymap.set(
 	"n",
+	"<leader>fv",
+	"<cmd>Telescope find_files cwd=.venv hidden=true no_ignore=true<cr>",
+	{ desc = "Find .venv files" }
+)
+vim.keymap.set(
+	"n",
 	"<leader>en",
 	"<cmd>Telescope find_files cwd=" .. vim.fn.stdpath("config") .. "<cr>",
 	{ desc = "Edit Neovim config" }
