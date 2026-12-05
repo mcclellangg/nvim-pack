@@ -24,6 +24,7 @@ vim.opt.number = true
 vim.opt.scrolloff = 10
 vim.opt.completeopt = { "menuone", "noinsert", "fuzzy" }
 
+-- BUG: this does not always work ...
 vim.api.nvim_create_autocmd("LspAttach", {
 	group = vim.api.nvim_create_augroup("lsp-completion", { clear = true }),
 	callback = function(ev)
@@ -74,6 +75,7 @@ require("mason-tool-installer").setup({
 	ensure_installed = { "stylua", "ruff", "prettier" },
 })
 
+-- BUG: Jinja templates break this
 require("conform").setup({
 	formatters_by_ft = {
 		lua = { "stylua" },
@@ -83,7 +85,7 @@ require("conform").setup({
 		html = { "prettier" },
 		css = { "prettier" },
 	},
-	format_on_save = { timeout_ms = 1000, lsp_format = "fallback" },
+	format_on_save = { timeout_ms = 500, lsp_format = "fallback" },
 })
 
 require("nvim-treesitter").install({
@@ -110,9 +112,9 @@ vim.keymap.set("n", "-", "<cmd>Oil<cr>", { desc = "Open parent directory" })
 
 -- Plugins: Telescope keymaps
 vim.keymap.set("n", "<leader>fh", "<cmd>Telescope help_tags<cr>", { desc = "Find help" })
+-- TODO: get this to work with *.extension search, like in advent-of-neovim
 vim.keymap.set("n", "<leader>fg", "<cmd>Telescope live_grep<cr>", { desc = "Live grep" })
-vim.keymap.set("n", "<leader>gf", "<cmd>Telescope git_files<cr>", { desc = "Find git tracked files" })
-vim.keymap.set("n", "<leader>fd", "<cmd>Telescope find_files hidden=true<cr>", { desc = "Find files" })
+vim.keymap.set("n", "<leader>fd", "<cmd>Telescope find_files <cr>", { desc = "Find files" })
 vim.keymap.set(
 	"n",
 	"<leader>fv",
